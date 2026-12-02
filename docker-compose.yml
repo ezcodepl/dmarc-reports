@@ -1,0 +1,26 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: dmarc_nginx
+    ports:
+      - "8061:80"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: dmarc_php85
+    dns:
+      - 192.168.100.200
+      - 192.168.100.201
+    volumes:
+      - ./:/var/www/html
+      - dmarc_data:/var/www/html/data
+
+volumes:
+  dmarc_data:

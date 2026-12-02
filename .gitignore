@@ -1,0 +1,17 @@
+# SQLite database and runtime files
+/data/*.sqlite
+/data/*.sqlite-wal
+/data/*.sqlite-shm
+/data/*.db
+
+# Environment & local secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
